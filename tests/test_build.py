@@ -220,8 +220,8 @@ class StagedBuildTests(unittest.TestCase):
                 text=True, capture_output=True, check=False,
             )
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertTrue((project / "WQFiles.ipa").is_file())
-            self.assertFalse((root / "WQFiles.ipa").exists())
+            self.assertTrue((project / "WadeSystem.ipa").is_file())
+            self.assertFalse((root / "WadeSystem.ipa").exists())
 
     def _project_copy(self, root: Path, runner: str | None, executable: bool = True) -> Path:
         project = root / "project"
@@ -263,25 +263,25 @@ class StagedBuildTests(unittest.TestCase):
         result, project, marker = self._run_preflight_case(None)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("preflight runner missing", result.stderr)
-        self.assertFalse((project / "WQFiles.ipa").exists())
+        self.assertFalse((project / "WadeSystem.ipa").exists())
 
     def test_non_executable_preflight_runner_still_runs(self):
         result, project, marker = self._run_preflight_case(self.MARKER_RUNNER, executable=False)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(marker.exists(), "non-executable runner was skipped")
-        self.assertTrue((project / "WQFiles.ipa").is_file())
+        self.assertTrue((project / "WadeSystem.ipa").is_file())
 
     def test_executable_preflight_runner_runs(self):
         result, project, marker = self._run_preflight_case(self.MARKER_RUNNER)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(marker.exists())
-        self.assertTrue((project / "WQFiles.ipa").is_file())
+        self.assertTrue((project / "WadeSystem.ipa").is_file())
 
     def test_failing_preflight_runner_blocks_build(self):
         result, project, marker = self._run_preflight_case('#!/usr/bin/env bash\nexit 3\n')
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("preflight failed", result.stderr)
-        self.assertFalse((project / "WQFiles.ipa").exists())
+        self.assertFalse((project / "WadeSystem.ipa").exists())
 
     def test_explicit_skip_bypasses_preflight_with_warning(self):
         for runner in (None, self.MARKER_RUNNER):
@@ -290,7 +290,7 @@ class StagedBuildTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertFalse(marker.exists())
                 self.assertIn("preflight SKIPPED", result.stderr)
-                self.assertTrue((project / "WQFiles.ipa").is_file())
+                self.assertTrue((project / "WadeSystem.ipa").is_file())
 
     def test_compiles_for_the_info_plist_minimum_os(self):
         # Executable policy check: the deployment target build.sh actually

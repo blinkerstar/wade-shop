@@ -872,7 +872,7 @@ the finished binary names an older SDK.
 The deployment minimum is iOS 15.0. App Intents (iOS 16) are weak-linked, and
 the Swift object links the toolchain's compatibility libraries for iOS 15. Builds first run the host regression suite,
 then stage and validate the archive, metadata, signature and App Group before
-replacing `WQFiles.ipa` in the project directory. Set `WQ_SKIP_PREFLIGHT=1` for
+replacing `WadeSystem.ipa` in the project directory. Set `WQ_SKIP_PREFLIGHT=1` for
 fixture builds that do not have a test tree. For a separate output, set
 `WQFILES_FINAL_IPA` to an absolute path in an existing directory. The source
 updater validates the IPA's embedded metadata before atomically replacing
