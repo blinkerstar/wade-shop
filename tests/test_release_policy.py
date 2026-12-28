@@ -50,6 +50,12 @@ class ReleasePolicyTests(unittest.TestCase):
         self.assertIs(entitlements.get("com.apple.developer.siri"), True)
         self.assertNotIn("application-identifier", entitlements)
 
+    def test_primary_bar_button_style_uses_sdk_compatible_uikit_symbols(self):
+        source = (ROOT / "WQUI.h").read_text(encoding="utf-8")
+        self.assertNotIn("UIBarButtonItemStyleProminent", source)
+        self.assertIn("UIBarButtonItemStyleDone", source)
+        self.assertIn("UIBarButtonItemStylePlain", source)
+
     def test_catalog_policy_is_explicitly_15_0(self):
         # Load the updater and check its active constant, not source text.
         # The build's effective deployment target is checked by running

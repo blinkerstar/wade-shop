@@ -10,7 +10,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 static inline UIBarButtonItemStyle wq_primary_button_style(void)
 {
-    if (@available(iOS 26.0, *)) return UIBarButtonItemStyleProminent;
+    // The newer prominent style constant is only declared by newer UIKit SDKs.
+    // Keep the primary action emphasized without requiring that SDK symbol,
+    // so the project also compiles with the Xcode SDK on macos-15 runners.
+    if (@available(iOS 26.0, *)) return UIBarButtonItemStyleDone;
     return UIBarButtonItemStylePlain;
 }
 
