@@ -2962,16 +2962,16 @@ static NSArray<NSMutableDictionary<NSString *, NSNumber *> *> *wq_scan_children(
         }
         [writeLock unlock];
     };
+#ifdef WQ_ACCESS_TESTING
+    // Test fixtures need deterministic concurrency independent of host CPU count.
+    // Keep two workers so checkpoint ordering can be exercised on small CI hosts.
+    // These production scheduling inputs are not needed in the test build.
+    (void)allCores;
+    size_t workers = 2;
+#else
     NSUInteger cores = NSProcessInfo.processInfo.activeProcessorCount;
     // A full scan the user agreed to wait for uses all but two cores; the
     // short incremental scans stay at half the cores.
-#ifdef WQ_ACCESS_TESTING
-    // The inode-checkpoint regression fixture deliberately blocks one worker
-    // while another completes a later/earlier chunk. Keep two workers even on
-    // small CI hosts; otherwise a single-worker runner can deadlock the test
-    // before its progress callback gets a chance to simulate process death.
-    size_t workers = 2;
-#else
     size_t workers = allCores ? (size_t)MAX((NSUInteger)2, MIN((NSUInteger)8, cores > 2 ? cores - 2 : 1))
                               : (size_t)MAX((NSUInteger)1, MIN((NSUInteger)4, cores / 2));
 #endif
