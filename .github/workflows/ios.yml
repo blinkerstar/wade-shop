@@ -1,0 +1,29 @@
+name: Wade System iOS Build
+
+on:
+  workflow_dispatch:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify Apple toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+      - name: Build and run regression tests
+        run: |
+          chmod +x build.sh
+          ./build.sh
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Wade-System-iOS
+          path: WadeSystem.ipa
+          if-no-files-found: error

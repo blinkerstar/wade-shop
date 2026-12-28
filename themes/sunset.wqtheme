@@ -1,0 +1,70 @@
+{
+  "name": "Wade Air",
+  "author": "Wade System",
+  "dark": {
+    "background": [
+      "#E7F5FF",
+      "#D8EEFF"
+    ],
+    "glows": [
+      "#8BCFFF55",
+      "#B5E2FF44",
+      "#69B8F033"
+    ],
+    "accent": "#55AEE8",
+    "card": "#B8E2FF55",
+    "plain": "#E7F5FF"
+  },
+  "light": {
+    "background": [
+      "#F0F9FF",
+      "#DCEFFF"
+    ],
+    "glows": [
+      "#8BCFFF55",
+      "#B5E2FF44",
+      "#69B8F033"
+    ],
+    "accent": "#55AEE8",
+    "card": "#B8E2FF55",
+    "plain": "#F0F9FF"
+  },
+  "tiles": {
+    "blue": [
+      "#9BD7FF",
+      "#65B9ED"
+    ],
+    "sky": [
+      "#9BD7FF",
+      "#65B9ED"
+    ],
+    "violet": [
+      "#9BD7FF",
+      "#65B9ED"
+    ],
+    "indigo": [
+      "#9BD7FF",
+      "#65B9ED"
+    ],
+    "mint": [
+      "#9BD7FF",
+      "#65B9ED"
+    ],
+    "orange": [
+      "#9BD7FF",
+      "#65B9ED"
+    ],
+    "amber": [
+      "#9BD7FF",
+      "#65B9ED"
+    ],
+    "pink": [
+      "#9BD7FF",
+      "#65B9ED"
+    ],
+    "gray": [
+      "#9BD7FF",
+      "#65B9ED"
+    ]
+  }
+}
