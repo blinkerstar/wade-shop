@@ -54,7 +54,7 @@ NSString *wq_app_build_tag(void)
 NSString *wq_app_version_line(void)
 {
     NSDictionary *info = NSBundle.mainBundle.infoDictionary;
-    return [NSString stringWithFormat:@"Wade System %@ (%@)", info[@"CFBundleShortVersionString"] ?: @"?", wq_app_build_tag()];
+    return [NSString stringWithFormat:@"WQ Files %@ (%@)", info[@"CFBundleShortVersionString"] ?: @"?", wq_app_build_tag()];
 }
 
 const CGFloat kWQDeviceStripHeight = 46;
@@ -1105,7 +1105,7 @@ BOOL wq_refuse_if_deleting_off(UIViewController *host)
 {
     if (wq_deleting_allowed()) return NO;
     UIAlertController *alert = wq_alert_controller(@"Deleting is turned off",
-        @"Turn on Allow Deleting on the start screen of Wade System to delete, clear or clean.", UIAlertControllerStyleAlert);
+        @"Turn on Allow Deleting on the start screen of WQ Files to delete, clear or clean.", UIAlertControllerStyleAlert);
     [alert addAction:wq_alert_action(@"OK", UIAlertActionStyleDefault, nil)];
     [host presentViewController:alert animated:YES completion:nil];
     return YES;
@@ -1371,7 +1371,7 @@ WQPrismPalette *wq_prism_palette(BOOL dark)
         p.glows = glows;
         return p;
     }
-    // Wade System identity: a consistent light sky-blue surface in every
+    // WQ Files identity: a consistent light sky-blue surface in every
     // appearance. UIUserInterfaceStyle is Light in Info.plist as well.
     p.baseTop = [UIColor colorWithRed:0.91 green:0.97 blue:1.00 alpha:1];
     p.baseBottom = [UIColor colorWithRed:0.82 green:0.93 blue:1.00 alpha:1];

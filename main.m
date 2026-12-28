@@ -118,7 +118,7 @@ static BOOL wq_show_item_counts(void)
 static NSString *const kWQShowFolderSizesPref = @"WQShowFolderSizes";
 static const NSTimeInterval kWQFolderSizeMaxAge = 600;
 static NSString *const kWQFolderSizesFooter = @"Show Folder Sizes: shows how much space each folder takes, measured in the background with the folders on screen first. Every file below each folder is read for this, so large folders and App Data take a while. Sizes are kept for ten minutes; pull down to measure again.";
-static NSString *const kWQShortcutsFooter = @"Allow Shortcuts to Read Files and to Change Files: Wade System adds actions to the Shortcuts app. They run without opening Wade System and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere.";
+static NSString *const kWQShortcutsFooter = @"Allow Shortcuts to Read Files and to Change Files: WQ Files adds actions to the Shortcuts app. They run without opening WQ Files and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere.";
 
 // The two switch rows (reading, changing), the same in both Settings designs.
 static void wq_configure_shortcuts_row(UITableViewCell *cell, UIListContentConfiguration *c, BOOL reading)
@@ -138,7 +138,7 @@ static void wq_configure_shortcuts_row(UITableViewCell *cell, UIListContentConfi
     cell.selectionStyle = UITableViewCellSelectionStyleNone;
 }
 
-static NSString *const kWQStoreIconsFooter = @"App Store Icons: other apps' icons can't be read with worse_query. When on, Wade System asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon.";
+static NSString *const kWQStoreIconsFooter = @"App Store Icons: other apps' icons can't be read with worse_query. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon.";
 static BOOL wq_show_folder_sizes(void)
 {
     return [NSUserDefaults.standardUserDefaults boolForKey:kWQShowFolderSizesPref];
@@ -908,7 +908,7 @@ static void wq_open_file(UINavigationController *nav, NSString *path, BOOL readO
             dispatch_async(dispatch_get_main_queue(), ^{
                 if (!origin || request != wq_open_generation || nav.topViewController != origin) return;
                 wq_alert(origin, link ? @"Symbolic link" : @"Cannot open this item",
-                         link ? @"Wade System does not follow symbolic links for viewing, sharing or editing."
+                         link ? @"WQ Files does not follow symbolic links for viewing, sharing or editing."
                               : @"Only regular files can be viewed.");
             });
             return;
@@ -1623,7 +1623,7 @@ static mode_t wq_permission_bit(NSInteger section, NSInteger row)
     mode_t needed = S_IRUSR | S_IWUSR | (_folder ? S_IXUSR : 0);
     if ((_original & needed & ~_mode) != 0) {
         UIAlertController *alert = wq_alert_controller(@"Permissions",
-            @"Without read and write for the owner (and execute, for a folder), the app this belongs to and Wade System may no longer be able to use it. Change anyway?",
+            @"Without read and write for the owner (and execute, for a folder), the app this belongs to and WQ Files may no longer be able to use it. Change anyway?",
             UIAlertControllerStyleAlert);
         [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
         __weak typeof(self) weakSelf = self;
@@ -5066,7 +5066,7 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
     }
     if (item.isLink) {
         wq_alert(self, @"Symbolic link",
-                 @"Wade System does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly.");
+                 @"WQ Files does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly.");
         return;
     }
     if (item.isDir) {
@@ -6512,7 +6512,7 @@ static UIImage *wq_language_flag(NSString *code)
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section
 {
-    return section == 1 ? WQLocalized(@"The new language is used the next time Wade System starts.") : nil;
+    return section == 1 ? WQLocalized(@"The new language is used the next time WQ Files starts.") : nil;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
@@ -6557,8 +6557,8 @@ static UIImage *wq_language_flag(NSString *code)
         [defaults removeObjectForKey:@"AppleLanguages"];
     }
     [tableView reloadData];
-    UIAlertController *restart = wq_alert_controller(@"Restart Wade System",
-        @"The new language is used the next time Wade System starts.", UIAlertControllerStyleAlert);
+    UIAlertController *restart = wq_alert_controller(@"Restart WQ Files",
+        @"The new language is used the next time WQ Files starts.", UIAlertControllerStyleAlert);
     [restart addAction:wq_alert_action(@"Later", UIAlertActionStyleCancel, nil)];
     [restart addAction:wq_alert_action(@"Quit Now", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
         [NSUserDefaults.standardUserDefaults synchronize];
@@ -9572,7 +9572,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
 static void wq_confirm_reset_access_cache(UIViewController *host, void (^done)(void))
 {
     UIAlertController *alert = wq_alert_controller(@"Reset Access Cache?",
-        @"Another app that shares Wade System's App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted.",
+        @"Another app that shares WQ Files' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted.",
         UIAlertControllerStyleAlert);
     [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
     __weak UIViewController *weakHost = host;
@@ -9590,9 +9590,9 @@ static void wq_confirm_reset_access_cache(UIViewController *host, void (^done)(v
 }
 
 static NSString *const kWQTroubleshootingHotdogFooter =
-    @"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, Wade System lists app folders through hotd0g instead of scanning all files.";
+    @"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files.";
 static NSString *const kWQTroubleshootingResetFooter =
-    @"Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs Wade System's own cache folder in its App Group; nothing is deleted.";
+    @"Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs WQ Files's own cache folder in its App Group; nothing is deleted.";
 
 // Two keys: the Reset paragraph is already translated in every table.
 static NSString *wq_troubleshooting_footer(void)
@@ -9674,7 +9674,7 @@ static void wq_choose_access_route(UIViewController *host, UIView *source, void 
                     } else {
                         // worse_query still provides access; don't ask for a folder.
                         wq_alert(presenter, @"Using worse_query",
-                            @"hotd0g couldn't list the folders without a carrier, so Wade System keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup.");
+                            @"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup.");
                     }
                 });
             });
@@ -9764,7 +9764,7 @@ static void wq_test_hotdog_carrier(UIViewController *host, void (^finish)(BOOL o
 
 static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void (^done)(void))
 {
-    NSString *body = @"Choose any folder under On My iPhone. Wade System saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working.";
+    NSString *body = @"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working.";
     UIAlertController *intro = wq_alert_controller(@"Set Up hotd0g Without iCloud", body, UIAlertControllerStyleAlert);
     [intro addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
     __weak UIViewController *weakHost = host;
@@ -10040,7 +10040,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
         wq_open_release_notes(self.navigationController);
     } else {
         NSString *version = [NSString stringWithFormat:@"%@\n\n%@", wq_app_version_line(), wq_credit_line()];
-        UIAlertController *alert = wq_alert_controller(@"Wade System", WQVerbatim(version), UIAlertControllerStyleAlert);
+        UIAlertController *alert = wq_alert_controller(@"WQ Files", WQVerbatim(version), UIAlertControllerStyleAlert);
         [alert addAction:wq_alert_action(@"GitHub", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
             [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/kolbicz/WQFiles"] options:@{} completionHandler:nil];
         })];
@@ -10471,7 +10471,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     UIView *footer = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 320, 128)];
     UILabel *by = [UILabel new];
     NSDictionary *info = NSBundle.mainBundle.infoDictionary;
-    by.text = WQLocalizedFormat(@"Wade System %@ (%@)",
+    by.text = WQLocalizedFormat(@"WQ Files %@ (%@) by kolbicz",
                info[@"CFBundleShortVersionString"] ?: @"?", wq_app_build_tag());
     by.font = [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];
     by.textColor = UIColor.secondaryLabelColor;
@@ -11045,7 +11045,7 @@ static BOOL wq_crashed_last_run_take(void);
         // Once the first screen is up; a report nobody hears of helps nobody.
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
             UIViewController *top = wq_top_view_controller();
-            if (top) wq_alert(top, @"Wade System Quit Unexpectedly",
+            if (top) wq_alert(top, @"WQ Files Quit Unexpectedly",
                               @"The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed.");
         });
     }
@@ -11409,7 +11409,7 @@ int main(int argc, char *argv[])
             });
             if (crashed.length) {
                 gWQCrashedLastRun = YES;
-                wq_log(@"Wade System crashed the last time it ran. Its crash report:\n%@\n(end of the crash report)", crashed);
+                wq_log(@"WQ Files crashed the last time it ran. Its crash report:\n%@\n(end of the crash report)", crashed);
             }
         }
         // The picked language when iOS launched the app in another one
@@ -11422,7 +11422,7 @@ int main(int argc, char *argv[])
             if (want != [NSLocale characterDirectionForLanguage:launched])
                 UIView.appearance.semanticContentAttribute = want == NSLocaleLanguageDirectionRightToLeft
                     ? UISemanticContentAttributeForceRightToLeft : UISemanticContentAttributeForceLeftToRight;
-            wq_log(@"language: %@ picked in Wade System; iOS launched the app in %@", used, launched);
+            wq_log(@"language: %@ picked in WQ Files; iOS launched the app in %@", used, launched);
         }
         return UIApplicationMain(argc, argv, nil, NSStringFromClass(WQAppDelegate.class));
     }
